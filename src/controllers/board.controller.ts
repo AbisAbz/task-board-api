@@ -63,7 +63,6 @@ export async function getTasks(req: Request, res: Response) {
 
     if (!mongoose.Types.ObjectId.isValid(boardId)) return res.status(400).json({ message: "invalid boardId" });
 
-    // Build a cache key that covers the query
     const cacheKey = `tasks:${boardId}:${JSON.stringify({ status, search, sort, page, limit })}`;
     const cached = await redisClient.get(cacheKey);
     if (cached) {
